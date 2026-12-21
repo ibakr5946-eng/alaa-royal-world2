@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم لولة الملكي | آلاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-1: #160f24;
+      --bg-2: #0b1124;
+      --card: rgba(29, 20, 49, 0.78);
+      --accent: #c792ea;
+      --accent-soft: #f5d9ff;
+      --gold: #e6c678;
+      --text: #f8f4fc;
+      --muted: rgba(248, 244, 252, 0.74);
+      --border: rgba(230, 198, 120, 0.30);
+      --glow: rgba(199, 146, 234, 0.25);
+    }
+
+    body[data-theme="royal-navy"] {
+      --bg-1: #070c1c;
+      --bg-2: #111d3d;
+      --card: rgba(14, 24, 53, 0.84);
+      --accent: #d4af6a;
+      --accent-soft: #f9e8bc;
+      --gold: #e6c678;
+      --border: rgba(212, 175, 106, 0.38);
+      --glow: rgba(212, 175, 106, 0.24);
+    }
+
+    body[data-theme="cream-rose"] {
+      --bg-1: #2a1b27;
+      --bg-2: #422937;
+      --card: rgba(62, 39, 51, 0.78);
+      --accent: #f4b8c8;
+      --accent-soft: #fff2f6;
+      --gold: #f2d2a4;
+      --border: rgba(244, 184, 200, 0.38);
+      --glow: rgba(244, 184, 200, 0.24);
+    }
+
+    body[data-theme="violet-silver"] {
+      --bg-1: #0f152b;
+      --bg-2: #221a3e;
+      --card: rgba(27, 25, 55, 0.82);
+      --accent: #9ec5ff;
+      --accent-soft: #e6eefc;
+      --gold: #d6e0f0;
+      --border: rgba(196, 212, 240, 0.34);
+      --glow: rgba(158, 197, 255, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, var(--glow), transparent 44%),
+        radial-gradient(circle at 85% 22%, rgba(230, 198, 120, 0.14), transparent 46%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      transition: background 0.65s ease;
+    }
+
+    .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+    .font-amiri { font-family: 'Amiri', serif; }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 26px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--accent-soft), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #vault-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(199, 146, 234, 0.24), transparent 52%),
+        linear-gradient(165deg, #0b0814, #091022);
+      transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
+    }
+    #vault-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn, .action-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pill-btn:hover, .action-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #161020;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 8px 24px var(--glow);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 44px 26px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 30px 26px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: 31px;
+      margin: 0 0 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 14px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .flip-card {
+      perspective: 1100px;
+      height: 210px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: rgba(11, 10, 23, 0.62);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .capsule-btn {
+      width: 100%;
+      text-align: right;
+      padding: 18px 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(11, 10, 23, 0.58);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .capsule-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .capsule-body {
+      display: none;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px dashed var(--border);
+      color: var(--accent-soft);
+      line-height: 1.95;
+      font-size: 15px;
+    }
+    .capsule-btn.open .capsule-body {
+      display: block;
+    }
+
+    .sky-box {
+      position: relative;
+      min-height: 270px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(199, 146, 234, 0.18), transparent 55%),
+        linear-gradient(180deg, rgba(8, 11, 26, 0.94), rgba(16, 13, 34, 0.96));
+      overflow: hidden;
+      padding: 20px;
+    }
+    .star-btn {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(230, 198, 120, 0.16);
+      color: var(--gold);
+      cursor: pointer;
+      font-size: 17px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .star-btn:hover, .star-btn.active {
+      transform: scale(1.18);
+      background: rgba(230, 198, 120, 0.32);
+      box-shadow: 0 0 22px var(--gold);
+    }
+    .star-wish {
+      position: relative;
+      z-index: 2;
+      margin-top: 185px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      background: rgba(9, 11, 24, 0.85);
+      border: 1px solid var(--border);
+      text-align: center;
+      color: var(--accent-soft);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .cinema-box {
+      text-align: center;
+      padding: 30px 22px;
+      border-radius: 22px;
+      background: rgba(8, 10, 22, 0.72);
+      border: 1px solid var(--border);
+    }
+    .cinema-line {
+      font-family: 'Amiri', serif;
+      font-size: 25px;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-soft);
+      transition: opacity 0.45s ease;
+    }
+    .cinema-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .certificate {
+      padding: 38px 28px;
+      text-align: center;
+      border: 2px double var(--gold);
+      border-radius: 24px;
+      background: rgba(14, 12, 28, 0.76);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #1a1426 !important; }
+      .topbar, #vault-gate, .section:not(#cert-section), .action-btn, .pill-btn { display: none !important; }
+      .certificate { border-color: #8b6928 !important; background: #fff !important; color: #1a1426 !important; }
+    }
+  </style>
+</head>
+<body data-theme="mauve">
+
+  <div id="vault-gate">
+    <div class="glass" style="max-width: 450px; width: 100%; padding: 38px 28px; text-align: center;">
+      <div style="font-size: 36px; color: var(--gold); margin-bottom: 10px;"><i class="fa-solid fa-crown"></i></div>
+      <h1 class="font-ruqaa gold-text" style="font-size: 40px; margin: 0 0 6px;">عالم لولة الملكي</h1>
+      <p style="color: var(--muted); font-size: 14px; margin: 0 0 22px; line-height: 1.8;">
+        بوابة خاصة لأجمل أخت كبيرة — <strong>آلاء</strong><br />
+        اكتبي كلمة السر للدخول (تلميح: تاريخ ميلادك أو لقبك)
+      </p>
+      <input id="pass-input" type="text" placeholder="مثال: 5/4/2003" autocomplete="off"
+             style="width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: rgba(0,0,0,0.38); color: #fff; font-family: inherit; text-align: center; font-size: 16px; margin-bottom: 12px; outline: none;" />
+      <button id="unlock-btn" type="button" class="pill-btn active" style="width: 100%; justify-content: center; padding: 13px; font-size: 15px;">
+        <i class="fa-solid fa-lock-open"></i> افتحي الخزنة الملكية
+      </button>
+      <p id="pass-error" style="color: #fda4af; font-size: 13px; margin: 11px 0 0; min-height: 20px;"></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="theme-pills">
+        <button type="button" class="pill-btn active" data-theme="mauve">موف ملكي</button>
+        <button type="button" class="pill-btn" data-theme="royal-navy">كحلي وذهبي</button>
+        <button type="button" class="pill-btn" data-theme="cream-rose">كريمي ووردي</button>
+        <button type="button" class="pill-btn" data-theme="violet-silver">بنفسجي وفضي</button>
+      </div>
+      <button id="music-btn" type="button" class="action-btn">
+        <i class="fa-solid fa-music"></i> تشغيل موسيقى هادية
+      </button>
+    </div>
+
+    <header class="glass hero">
+      <p class="font-amiri" style="color: var(--gold); font-size: 21px; margin: 0 0 8px;">إهداء خاص قبل فرح أخوكِ</p>
+      <h1 class="font-ruqaa gold-text" style="font-size: 50px; margin: 0 0 10px;">آلاء يا أغلى «لولة»</h1>
+      <p style="max-width: 660px; margin: 0 auto; line-height: 1.95; color: var(--muted);">
+        يا أمي الحنونة وصديقتي وسندي في كل وقت.. عملتلك المتحف الصغير ده من غير مناسبة غير إن فرحتنا بتكبر بيكي، وعاوزك تشوفي قد إيه ليكي أخ صغير بيحبك ويدعيلك من قلبه.
+      </p>
+    </header>
+
+    <section class="glass section">
+      <h2 class="section-title gold-text">غرفة الإنجازات والصفات</h2>
+      <p class="section-sub">اضغطي على أي بطاقة لتقلبيها وتقرئي اللي جواها</p>
+      <div class="cards-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <i class="fa-solid fa-heart" style="color: var(--accent); font-size: 28px; margin-bottom: 10px;"></i>
+              <strong>قلب الأم الحنون</strong>
+              <span style="font-size: 12px; color: var(--muted); margin-top: 6px;">اضغطي للقلب</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p style="margin: 0; line-height: 1.85; font-size: 14px;">حتى وأنا بعيد، بحس إن دعواتك واهتمامك واصلين لحد عندي وبيطمنوني.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <i class="fa-solid fa-shield-heart" style="color: var(--gold); font-size: 28px; margin-bottom: 10px;"></i>
+              <strong>سند وقت الشدة</strong>
+              <span style="font-size: 12px; color: var(--muted); margin-top: 6px;">اضغطي للقلب</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p style="margin: 0; line-height: 1.85; font-size: 14px;">وجودك في البيت وفي حياتنا لوحده أمان، وكلمتك بتهدي أي لخبطة.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <i class="fa-solid fa-sparkles" style="color: var(--accent-soft); font-size: 28px; margin-bottom: 10px;"></i>
+              <strong>صديقة الأسرار</strong>
+              <span style="font-size: 12px; color: var(--muted); margin-top: 6px;">اضغطي للقلب</span>
+            </div>
+            <div class="flip-face flip-back">
+              <p style="margin: 0; line-height: 1.85; font-size: 14px;">الوحيدة اللي ينفع نحكيلها من غير حساب وتسمعنا بحب وتفهم.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass section">
+      <h2 class="section-title gold-text">صندوق الأمل والرسائل</h2>
+      <p class="section-sub">كبسولات زمنية تفتحيها في الوقت اللي تحسيه مناسب</p>
+
+      <button type="button" class="capsule-btn" onclick="this.classList.toggle('open')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong><i class="fa-regular fa-envelope-open" style="color:var(--gold); margin-left:8px;"></i> افتحيها لما تكوني متضايقة</strong>
+          <span style="font-size:12px; color:var(--muted);">اضغطي للفتح</span>
+        </div>
+        <div class="capsule-body">
+          خدي نفس عميق يا لولة.. تعبك مش هيروح هدر، وربنا شايف كل خير بتعمليه. أنا دايماً في ضهرك ومهما كبرنا هفضل أخوكِ الصغير اللي بيحبك.
+        </div>
+      </button>
+
+      <button type="button" class="capsule-btn" onclick="this.classList.toggle('open')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent); margin-left:8px;"></i> افتحيها لما تحققي حلمك</strong>
+          <span style="font-size:12px; color:var(--muted);">اضغطي للفتح</span>
+        </div>
+        <div class="capsule-body">
+          ألف مبروك يا بطلة! مفيش حد يستاهل الفرحة أكتر منك، ولسه اللي جاي أحلى وأكبر بإذن الله.
+        </div>
+      </button>
+
+      <button type="button" class="capsule-btn" onclick="this.classList.toggle('open')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong><i class="fa-solid fa-mug-hot" style="color:var(--gold); margin-left:8px;"></i> افتحيها لما تحسي إنك تعبانة</strong>
+          <span style="font-size:12px; color:var(--muted);">اضغطي للفتح</span>
+        </div>
+        <div class="capsule-body">
+          ريّحي شوية يا ست الكل، مش لازم تشيلي هم الدنيا كلها لوحدك. إحنا بنحبك لشخصك مش بس لتعبك.
+        </div>
+      </button>
+    </section>
+
+    <section class="glass section">
+      <h2 class="section-title gold-text">سماء النجوم والدعوات</h2>
+      <p class="section-sub">دوسي على أي نجمة عشان تقرئي دعوة مخصوصة ليكي</p>
+      <div class="sky-box">
+        <button type="button" class="star-btn" style="top: 24px; right: 12%;" data-wish="ربنا يجبر خاطرك جبراً يتعجب له أهل السماوات والأرض يا آلاء.">★</button>
+        <button type="button" class="star-btn" style="top: 56px; right: 44%;" data-wish="اللهم ارزق لولة راحة بال لا تزول، وصحة وعافية، وسعادة في كل خطوة.">★</button>
+        <button type="button" class="star-btn" style="top: 28px; left: 16%;" data-wish="ربنا يفرح قلبك بفرح أخوكِ ويزيد بيتكم نور وبركة ومحبة.">★</button>
+        <button type="button" class="star-btn" style="top: 112px; left: 34%;" data-wish="اللهم احفظها من كل سوء وقرّ عينها بكل ما تتمنى.">★</button>
+        <div id="star-wish" class="star-wish">اختاري نجمة من السماء ✨</div>
+      </div>
+    </section>
+
+    <section class="glass section">
+      <h2 class="section-title gold-text">لوحة فنية سينمائية</h2>
+      <p class="section-sub">مشاهد هادية بتتحرك كأنها رسالة ملكية ليكي</p>
+      <div class="cinema-box">
+        <div id="cinema-text" class="cinema-line">في كل حكاية جميلة في عيلتنا.. في بصمة اسمها آلاء.</div>
+        <div class="cinema-controls">
+          <button id="auto-play-btn" type="button" class="pill-btn active">
+            <i class="fa-solid fa-play"></i> تشغيل تلقائي
+          </button>
+          <button id="next-scene-btn" type="button" class="action-btn">
+            <i class="fa-solid fa-forward-step"></i> المشهد التالي
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cert-section" class="glass section">
+      <div class="certificate">
+        <div style="color: var(--gold); font-size: 30px; margin-bottom: 8px;"><i class="fa-solid fa-award"></i></div>
+        <p style="letter-spacing: 2px; color: var(--muted); font-size: 13px; margin: 0;">وسام تقدير ملكي خاص</p>
+        <h2 class="font-ruqaa gold-text" style="font-size: 42px; margin: 10px 0;">آلاء (لولة)</h2>
+        <p class="font-amiri" style="font-size: 21px; line-height: 1.95; max-width: 600px; margin: 0 auto 22px;">
+          تُمنح هذا الوسام تقديراً لمكانتها الاستثنائية كأختٍ كبرى، وأمٍ حنونة، وصديقةٍ وفية، وسندٍ لا يُعوّض في حياة أخوها إبراهيم وعيلتها كلها.
+        </p>
+        <button type="button" onclick="window.print()" class="pill-btn active" style="margin: 0 auto;">
+          <i class="fa-solid fa-file-pdf"></i> حفظ أو طباعة الشهادة (PDF)
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const validCodes = ["5/4/2003", "05/04/2003", "5-4-2003", "05-04-2003", "لوله", "لولة", "الاء", "آلاء"];
+    const unlockBtn = document.getElementById("unlock-btn");
+    const passInput = document.getElementById("pass-input");
+    const passError = document.getElementById("pass-error");
+    const vaultGate = document.getElementById("vault-gate");
+
+    function tryUnlock() {
+      const val = (passInput.value || "").trim().toLowerCase();
+      if (validCodes.includes(val)) {
+        vaultGate.classList.add("unlocked");
+      } else {
+        passError.textContent = "مش مظبوطة يا لولة.. جربي 5/4/2003 أو لولة";
+      }
+    }
+    unlockBtn.addEventListener("click", tryUnlock);
+    passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
+
+    const themeBtns = document.querySelectorAll(".theme-pills .pill-btn");
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        themeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.setAttribute("data-theme", btn.dataset.theme);
+      });
+    });
+
+    const starWish = document.getElementById("star-wish");
+    const starBtns = document.querySelectorAll(".star-btn");
+    starBtns.forEach((star) => {
+      star.addEventListener("click", () => {
+        starBtns.forEach((s) => s.classList.remove("active"));
+        star.classList.add("active");
+        starWish.textContent = star.dataset.wish;
+      });
+    });
+
+    const scenes = [
+      "في كل حكاية جميلة في عيلتنا.. في بصمة اسمها آلاء.",
+      "مواليد 5/4/2003.. يوم زاد الدنيا نور وطيبة.",
+      "فرح أخوكِ قريب، وفرحتنا بوجودك وضحكتك هي الأساس.",
+      "مهما كبرنا وراحت بينا الأيام، هتفضلي لولة الغالية."
+    ];
+    let sceneIdx = 0;
+    let autoTimer = null;
+    const cinemaText = document.getElementById("cinema-text");
+    const nextSceneBtn = document.getElementById("next-scene-btn");
+    const autoPlayBtn = document.getElementById("auto-play-btn");
+
+    function showScene(index) {
+      sceneIdx = (index + scenes.length) % scenes.length;
+      cinemaText.style.opacity = 0;
+      setTimeout(() => {
+        cinemaText.textContent = scenes[sceneIdx];
+        cinemaText.style.opacity = 1;
+      }, 240);
+    }
+
+    nextSceneBtn.addEventListener("click", () => showScene(sceneIdx + 1));
+
+    function stopAutoPlay() {
+      clearInterval(autoTimer);
+      autoTimer = null;
+      autoPlayBtn.innerHTML = '<i class="fa-solid fa-play"></i> تشغيل تلقائي';
+    }
+
+    autoPlayBtn.addEventListener("click", () => {
+      if (autoTimer) {
+        stopAutoPlay();
+      } else {
+        autoPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف التلقائي';
+        autoTimer = setInterval(() => showScene(sceneIdx + 1), 4200);
+      }
+    });
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let padTimer = null;
+    const musicBtn = document.getElementById("music-btn");
+    const chords = [
+      [220.0, 261.63, 329.63, 392.0],
+      [196.0, 246.94, 293.66, 392.0],
+      [174.61, 220.0, 261.63, 349.23],
+      [196.0, 246.94, 329.63, 392.0]
+    ];
+    let chordIdx = 0;
+
+    function playSoftChord() {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const chord = chords[chordIdx % chords.length];
+      chordIdx++;
+
+      chord.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i % 2 === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.022 / (i * 0.4 + 1), now + 1.2);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 4.6);
+      });
+    }
+
+    musicBtn.addEventListener("click", async () => {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        isPlaying = true;
+        playSoftChord();
+        padTimer = setInterval(playSoftChord, 4200);
+        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف الموسيقى';
+        return;
+      }
+
+      if (isPlaying) {
+        await audioCtx.suspend();
+        isPlaying = false;
+        clearInterval(padTimer);
+        padTimer = null;
+        musicBtn.innerHTML = '<i class="fa-solid fa-music"></i> تشغيل موسيقى هادية';
+      } else {
+        await audioCtx.resume();
+        isPlaying = true;
+        playSoftChord();
+        padTimer = setInterval(playSoftChord, 4200);
+        musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف الموسيقى';
+      }
+    });
+  </script>
+</body>
+</html>
